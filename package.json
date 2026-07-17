@@ -1,0 +1,128 @@
+{
+    "name": "smart-multicursor-paste",
+    "displayName": "Smart Multi-Cursor Paste",
+    "description": "WebStorm-style multi-cursor paste: when you copy N selections and paste with fewer cursors, paste the first cursor-count items (one per cursor); when you paste with more cursors than copied items, paste each item once and leave the extra cursors untouched. Configurable: WebStorm behavior, VS Code default, or ask each time.",
+    "version": "1.2.0",
+    "publisher": "SeyMi",
+    "license": "MIT",
+    "engines": {
+        "vscode": "^1.85.0"
+    },
+    "author": {
+        "name": "SeyMi"
+    },
+    "maintainers": [
+        "SeyMi"
+    ],
+    "categories": [
+        "Other"
+    ],
+    "icon": "images/icon.png",
+    "main": "./out/extension.js",
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "contributes": {
+        "commands": [
+            {
+                "command": "smartPaste.copy",
+                "title": "Smart Multi-Cursor Copy"
+            },
+            {
+                "command": "smartPaste.cut",
+                "title": "Smart Multi-Cursor Cut"
+            },
+            {
+                "command": "smartPaste.paste",
+                "title": "Smart Multi-Cursor Paste"
+            }
+        ],
+        "keybindings": [
+            {
+                "command": "smartPaste.copy",
+                "key": "ctrl+c",
+                "mac": "cmd+c",
+                "when": "editorTextFocus"
+            },
+            {
+                "command": "smartPaste.cut",
+                "key": "ctrl+x",
+                "mac": "cmd+x",
+                "when": "editorTextFocus"
+            },
+            {
+                "command": "smartPaste.paste",
+                "key": "ctrl+v",
+                "mac": "cmd+v",
+                "when": "editorTextFocus && !editorReadonly"
+            }
+        ],
+        "keywords": [
+            "multi cursor",
+            "multiple cursors",
+            "multi cursor paste",
+            "webstorm",
+            "intellij",
+            "smart paste",
+            "clipboard",
+            "copy paste",
+            "caret",
+            "editor",
+            "productivity"
+        ],
+        "configuration": {
+            "title": "Smart Multi-Cursor Paste",
+            "properties": {
+                "smartPaste.mismatchBehavior": {
+                    "type": "string",
+                    "default": "pasteFirstN",
+                    "enum": [
+                        "pasteFirstN",
+                        "vscodeDefault",
+                        "ask"
+                    ],
+                    "enumDescriptions": [
+                        "WebStorm behavior (default): if you copied with 4 cursors and paste with 3, only the FIRST 3 copied items are pasted — one item per cursor, in document order.",
+                        "VS Code default behavior: if the cursor counts don't match, the ENTIRE copied text (all 4 items) is pasted at EACH of the 3 cursors.",
+                        "Ask every time: shows a small quick-pick menu (like the Quick Fix menu) so you choose between the two behaviors above for that paste."
+                    ],
+                    "markdownDescription": "What to do when you **copied with multiple cursors** but paste with **fewer cursors** than the number of copied selections. This only applies when the copy was made with more than one cursor — copying multiple lines with a *single* cursor always pastes the whole clipboard at every destination cursor."
+                },
+                "smartPaste.moreCursorsBehavior": {
+                    "type": "string",
+                    "default": "pasteSourceItems",
+                    "enum": [
+                        "pasteSourceItems",
+                        "vscodeDefault",
+                        "ask"
+                    ],
+                    "enumDescriptions": [
+                        "WebStorm-style (default): if you copied with 3 cursors and paste with 4, only the 3 copied items are pasted — one per cursor, in document order — and the extra cursors are left untouched (the result is 3 items, not 12).",
+                        "VS Code default behavior: the ENTIRE copied text (all 3 items) is pasted at EACH of the 4 cursors.",
+                        "Ask every time: shows a small quick-pick menu so you choose between the two behaviors above for that paste."
+                    ],
+                    "markdownDescription": "What to do when you **copied with multiple cursors** but paste with **more cursors** than the number of copied selections. This only applies when the copy was made with more than one cursor — copying multiple lines with a *single* cursor always pastes the whole clipboard at every destination cursor."
+                }
+            }
+        }
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/Hasan-Mir/vscode-smart-multicursor-paste"
+    },
+    "bugs": {
+        "url": "https://github.com/Hasan-Mir/vscode-smart-multicursor-paste/issues"
+    },
+    "scripts": {
+        "build": "tsc -p ./",
+        "package": "npm run build && vsce package",
+        "checktype": "tsc --noEmit",
+        "test": "tsc -p ./ && node --test \"out/test/**/*.test.js\""
+    },
+    "devDependencies": {
+        "@types/vscode": "^1.85.0",
+        "@types/node": "^24.x",
+        "typescript": "^5.x",
+        "@vscode/vsce": "^3.x"
+    }
+}
