@@ -2,7 +2,7 @@
     "name": "smart-multicursor-paste",
     "displayName": "Smart Multi-Cursor Paste",
     "description": "WebStorm-style multi-cursor paste: when you copy N selections and paste with fewer cursors, paste the first cursor-count items (one per cursor); when you paste with more cursors than copied items, paste each item once and leave the extra cursors untouched. Configurable: WebStorm behavior, VS Code default, or ask each time.",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "publisher": "SeyMi",
     "license": "MIT",
     "engines": {
@@ -48,7 +48,7 @@
                 "command": "smartPaste.cut",
                 "key": "ctrl+x",
                 "mac": "cmd+x",
-                "when": "editorTextFocus"
+                "when": "editorTextFocus && !editorReadonly"
             },
             {
                 "command": "smartPaste.paste",
